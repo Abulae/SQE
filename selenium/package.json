@@ -1,0 +1,12 @@
+{
+  "name": "sqe-student-management-selenium",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Selenium WebDriver UI checks for the Student Management System",
+  "scripts": {
+    "test": "node student_management.test.js"
+  },
+  "dependencies": {
+    "selenium-webdriver": "^4.27.0"
+  }
+}

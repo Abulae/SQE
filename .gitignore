@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.py[cod]
+backend/database.db
+selenium/node_modules/
+.DS_Store

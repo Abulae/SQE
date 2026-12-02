@@ -1,0 +1,10 @@
+
+> sqe-student-management-selenium@1.0.0 test
+> node student_management.test.js
+
+PASS: Dashboard loads and Students navigation works
+PASS: Negative UI validation - required fields
+PASS: Negative UI validation - duplicate email
+PASS: Positive UI flow - add a valid student
+
+Selenium summary: 4 passed, 0 failed.

@@ -1,0 +1,27 @@
+Test Case ID,Technique,Feature,Input / Preconditions,Expected Result,Actual Result / Status,Execution Method,Notes
+TC01,ECP,Student create,All mandatory fields valid and email unique,201 Student added,NOT RUN,Run Python unittest/Postman,
+TC02,ECP,Student create,Full name empty,400 required-field error,NOT RUN,Run Python unittest,
+TC03,ECP,Student create,Email malformed (not-an-email),400/422 validation error,NOT RUN,Run Python unittest,Expected defect: API currently does not validate email format
+TC04,ECP,Student create,Email already exists,409 duplicate-email error,NOT RUN,Run Python unittest/Postman,
+TC05,BVA,GPA,GPA = 0.00,201 accepted,NOT RUN,Run Python unittest,
+TC06,BVA,GPA,GPA = 4.00,201 accepted,NOT RUN,Run Python unittest,
+TC07,BVA,GPA,GPA = -0.01,400/422 range error,NOT RUN,Run Python unittest,Expected defect: backend accepts out-of-range GPA
+TC08,BVA,GPA,GPA = 4.01,400/422 range error,NOT RUN,Run Python unittest,Expected defect: backend accepts out-of-range GPA
+TC09,BVA,Year,Year = 1,201 accepted,NOT RUN,Run Python unittest,
+TC10,BVA,Year,Year = 4,201 accepted,NOT RUN,Run Python unittest,
+TC11,BVA,Year,Year = 0,400/422 range error,NOT RUN,Run Python unittest,Expected defect: string '0' is truthy and can be stored as year 0
+TC12,BVA,Year,Year = 5,400/422 range error,NOT RUN,Run Python unittest,Expected defect: backend accepts year outside 1-4
+TC13,Decision Table,Course create,New course code + required fields provided,201 created,NOT RUN,Run Python unittest/Postman,
+TC14,Decision Table,Course create,Course code already exists,409 duplicate code,NOT RUN,Run Python unittest/Postman,
+TC15,State Transition,Enrollment,Unenrolled student/course pair enrolled,201 created,NOT RUN,Run Python unittest/Postman,
+TC16,State Transition,Enrollment,Same pair enrolled a second time,409 duplicate rejected,NOT RUN,Run Python unittest/Postman,
+TC17,State Transition,Enrollment,Existing enrollment removed,200 removed; no longer listed,NOT RUN,Run Python unittest/Postman,
+TC18,Scenario-Based,Student lifecycle,Create -> search -> update -> delete -> GET by ID,201 -> found -> 200 -> 200 -> 404,NOT RUN,Run Python unittest,
+TC19,Error Guessing,Search,Search string contains SQL-like payload,200 with safe result; no SQL execution,NOT RUN,Run Python unittest,Query uses parameter binding
+TC20,Error Guessing,Enrollment,Unknown student/course IDs,400/404 rejected,NOT RUN,Run Python unittest,Expected defect: SQLite FK pragma is not enabled
+TC21,Error Guessing,Course delete,Delete unknown course ID,404 not found,NOT RUN,Run Python unittest,Expected defect: route currently returns 200 even when nothing is deleted
+TC22,Scenario-based,Course list,GET /api/courses,200 with seeded course rows and code/name fields,NOT RUN,Run Python unittest/JUnit/Postman,
+TC23,Error guessing,Student update,PUT unknown student ID,404 Student not found,NOT RUN,Run Python unittest/JUnit,
+TC24,Error guessing,Student delete,DELETE unknown student ID,404 Student not found,NOT RUN,Run Python unittest,
+TC25,Scenario-based,Course delete,Delete a course that has an enrollment,200; enrollment removed from student's list,NOT RUN,Run Python unittest/Postman,
+TC26,Error guessing,Enrollment delete,DELETE unknown enrollment ID,404 not found,NOT RUN,Run Python unittest,Expected defect: route currently returns HTTP 200

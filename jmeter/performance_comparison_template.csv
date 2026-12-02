@@ -1,0 +1,3 @@
+Configuration,Virtual Users,Ramp-up (seconds),Loops per User,Average Response Time (ms),Throughput (requests/sec),Error Rate (%),Observations
+5 users,5,2,10,NOT RUN,NOT RUN,NOT RUN,Run locally and enter measured values
+20 users,20,2,10,NOT RUN,NOT RUN,NOT RUN,Run locally and enter measured values

@@ -1,0 +1,638 @@
+{
+	"id": "ecaa09eb-e3e1-4944-a679-641545c12c18",
+	"name": "Student Management System - SQE Assignment 3 (FIXED)",
+	"timestamp": "2026-11-29T15:44:03.460Z",
+	"collection_id": "60136002-bbea0ce9-6288-4144-9e73-595997fd2d46",
+	"folder_id": 0,
+	"environment_id": "0",
+	"totalPass": 36,
+	"delay": 0,
+	"persist": true,
+	"status": "finished",
+	"startedAt": "2026-11-29T15:44:01.122Z",
+	"totalFail": 0,
+	"results": [
+		{
+			"id": "8315fde0-4327-4882-aea5-9da56e2e50b0",
+			"name": "01 - List students (GET)",
+			"url": "http://127.0.0.1:5000/api/students",
+			"time": 13,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"HTTP 200": true,
+				"Response is a student array": true,
+				"Seed data is available": true
+			},
+			"testPassFailCounts": {
+				"HTTP 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is a student array": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Seed data is available": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				13
+			],
+			"allTests": [
+				{
+					"HTTP 200": true,
+					"Response is a student array": true,
+					"Seed data is available": true
+				}
+			]
+		},
+		{
+			"id": "eb580443-132f-440f-b114-86a8170bf447",
+			"name": "02 - Create student (POST)",
+			"url": "http://127.0.0.1:5000/api/students",
+			"time": 19,
+			"responseCode": {
+				"code": 201,
+				"name": "CREATED"
+			},
+			"tests": {
+				"HTTP 201 Created": true,
+				"Response contains numeric student ID": true
+			},
+			"testPassFailCounts": {
+				"HTTP 201 Created": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response contains numeric student ID": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				19
+			],
+			"allTests": [
+				{
+					"HTTP 201 Created": true,
+					"Response contains numeric student ID": true
+				}
+			]
+		},
+		{
+			"id": "4682580d-3158-42c7-b843-195ebac3f229",
+			"name": "03 - Get created student (GET)",
+			"url": "http://127.0.0.1:5000/api/students/13",
+			"time": 6,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"HTTP 200": true,
+				"Email matches created student": true,
+				"Student fields are present": true
+			},
+			"testPassFailCounts": {
+				"HTTP 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Email matches created student": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Student fields are present": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				6
+			],
+			"allTests": [
+				{
+					"HTTP 200": true,
+					"Email matches created student": true,
+					"Student fields are present": true
+				}
+			]
+		},
+		{
+			"id": "9616a3fc-8e0a-4933-8c3e-d6b49aabd388",
+			"name": "04 - Update student (PUT)",
+			"url": "http://127.0.0.1:5000/api/students/13",
+			"time": 19,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"HTTP 200 Updated": true,
+				"Update message is returned": true
+			},
+			"testPassFailCounts": {
+				"HTTP 200 Updated": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Update message is returned": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				19
+			],
+			"allTests": [
+				{
+					"HTTP 200 Updated": true,
+					"Update message is returned": true
+				}
+			]
+		},
+		{
+			"id": "826806b8-0fa4-46cb-82f4-4bb5e1038bd8",
+			"name": "05 - Duplicate student email (negative POST)",
+			"url": "http://127.0.0.1:5000/api/students",
+			"time": 7,
+			"responseCode": {
+				"code": 409,
+				"name": "CONFLICT"
+			},
+			"tests": {
+				"Duplicate email is rejected with HTTP 409": true,
+				"Error message identifies duplicate email": true
+			},
+			"testPassFailCounts": {
+				"Duplicate email is rejected with HTTP 409": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Error message identifies duplicate email": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				7
+			],
+			"allTests": [
+				{
+					"Duplicate email is rejected with HTTP 409": true,
+					"Error message identifies duplicate email": true
+				}
+			]
+		},
+		{
+			"id": "8cbe2abc-be2b-4811-abb6-992d2df44733",
+			"name": "06 - Dashboard statistics (GET)",
+			"url": "http://127.0.0.1:5000/api/stats",
+			"time": 7,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"HTTP 200": true,
+				"Dashboard fields are present": true
+			},
+			"testPassFailCounts": {
+				"HTTP 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Dashboard fields are present": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				7
+			],
+			"allTests": [
+				{
+					"HTTP 200": true,
+					"Dashboard fields are present": true
+				}
+			]
+		},
+		{
+			"id": "44377f36-f413-4340-8379-9b2bbcbdeca2",
+			"name": "07 - List courses (GET)",
+			"url": "http://127.0.0.1:5000/api/courses",
+			"time": 6,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"HTTP 200": true,
+				"Response is a course array": true,
+				"Course fields are present": true
+			},
+			"testPassFailCounts": {
+				"HTTP 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is a course array": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Course fields are present": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				6
+			],
+			"allTests": [
+				{
+					"HTTP 200": true,
+					"Response is a course array": true,
+					"Course fields are present": true
+				}
+			]
+		},
+		{
+			"id": "9bbb4ea8-07de-4542-a3d4-b3551bf1f6e2",
+			"name": "08 - Create course (POST)",
+			"url": "http://127.0.0.1:5000/api/courses",
+			"time": 22,
+			"responseCode": {
+				"code": 201,
+				"name": "CREATED"
+			},
+			"tests": {
+				"HTTP 201 Created": true,
+				"Response contains numeric course ID": true
+			},
+			"testPassFailCounts": {
+				"HTTP 201 Created": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response contains numeric course ID": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				22
+			],
+			"allTests": [
+				{
+					"HTTP 201 Created": true,
+					"Response contains numeric course ID": true
+				}
+			]
+		},
+		{
+			"id": "feb0acce-76b9-4333-9688-afb3a65f2085",
+			"name": "09 - Duplicate course code (negative POST)",
+			"url": "http://127.0.0.1:5000/api/courses",
+			"time": 13,
+			"responseCode": {
+				"code": 409,
+				"name": "CONFLICT"
+			},
+			"tests": {
+				"Duplicate course code is rejected with HTTP 409": true,
+				"Duplicate course error is returned": true
+			},
+			"testPassFailCounts": {
+				"Duplicate course code is rejected with HTTP 409": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Duplicate course error is returned": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				13
+			],
+			"allTests": [
+				{
+					"Duplicate course code is rejected with HTTP 409": true,
+					"Duplicate course error is returned": true
+				}
+			]
+		},
+		{
+			"id": "1ae8261f-460c-4397-a8d8-93302aa84b42",
+			"name": "10 - Enroll student in course (POST)",
+			"url": "http://127.0.0.1:5000/api/enrollments",
+			"time": 21,
+			"responseCode": {
+				"code": 201,
+				"name": "CREATED"
+			},
+			"tests": {
+				"HTTP 201 Enrolled": true,
+				"Enrollment success message": true
+			},
+			"testPassFailCounts": {
+				"HTTP 201 Enrolled": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Enrollment success message": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				21
+			],
+			"allTests": [
+				{
+					"HTTP 201 Enrolled": true,
+					"Enrollment success message": true
+				}
+			]
+		},
+		{
+			"id": "89ac67fc-49bd-42a7-9c70-5767eae1718b",
+			"name": "11 - Duplicate enrollment (negative POST)",
+			"url": "http://127.0.0.1:5000/api/enrollments",
+			"time": 10,
+			"responseCode": {
+				"code": 409,
+				"name": "CONFLICT"
+			},
+			"tests": {
+				"Duplicate enrollment is rejected with HTTP 409": true,
+				"Duplicate enrollment error is returned": true
+			},
+			"testPassFailCounts": {
+				"Duplicate enrollment is rejected with HTTP 409": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Duplicate enrollment error is returned": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				10
+			],
+			"allTests": [
+				{
+					"Duplicate enrollment is rejected with HTTP 409": true,
+					"Duplicate enrollment error is returned": true
+				}
+			]
+		},
+		{
+			"id": "742e1a70-26f3-446a-96da-915b5d1d7218",
+			"name": "12 - Read student enrollments (GET)",
+			"url": "http://127.0.0.1:5000/api/students/13/enrollments",
+			"time": 8,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"HTTP 200": true,
+				"Response is an enrollment array": true,
+				"New course enrollment is present": true
+			},
+			"testPassFailCounts": {
+				"HTTP 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Response is an enrollment array": {
+					"pass": 1,
+					"fail": 0
+				},
+				"New course enrollment is present": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				8
+			],
+			"allTests": [
+				{
+					"HTTP 200": true,
+					"Response is an enrollment array": true,
+					"New course enrollment is present": true
+				}
+			]
+		},
+		{
+			"id": "5a3ba3de-0790-4e0e-829c-5d59db4e95a6",
+			"name": "13 - Remove enrollment (DELETE)",
+			"url": "http://127.0.0.1:5000/api/enrollments/26",
+			"time": 23,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"HTTP 200 Removed": true,
+				"Removal message is returned": true
+			},
+			"testPassFailCounts": {
+				"HTTP 200 Removed": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Removal message is returned": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				23
+			],
+			"allTests": [
+				{
+					"HTTP 200 Removed": true,
+					"Removal message is returned": true
+				}
+			]
+		},
+		{
+			"id": "37a88dc4-1d88-471e-acb8-146e0de95bb9",
+			"name": "14 - Delete student (DELETE)",
+			"url": "http://127.0.0.1:5000/api/students/13",
+			"time": 21,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"HTTP 200 Deleted": true,
+				"Deletion message is returned": true
+			},
+			"testPassFailCounts": {
+				"HTTP 200 Deleted": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Deletion message is returned": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				21
+			],
+			"allTests": [
+				{
+					"HTTP 200 Deleted": true,
+					"Deletion message is returned": true
+				}
+			]
+		},
+		{
+			"id": "3a354d20-8328-418d-83fc-f230c6321d31",
+			"name": "15 - Delete course (DELETE)",
+			"url": "http://127.0.0.1:5000/api/courses/12",
+			"time": 17,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"HTTP 200 Deleted": true,
+				"Deletion message is returned": true
+			},
+			"testPassFailCounts": {
+				"HTTP 200 Deleted": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Deletion message is returned": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				17
+			],
+			"allTests": [
+				{
+					"HTTP 200 Deleted": true,
+					"Deletion message is returned": true
+				}
+			]
+		},
+		{
+			"id": "06b96ae5-b163-4e31-93d0-b5710c4174db",
+			"name": "16 - Reproduce defect: deleting nonexistent course returns success (DELETE)",
+			"url": "http://127.0.0.1:5000/api/courses/999999",
+			"time": 7,
+			"responseCode": {
+				"code": 200,
+				"name": "OK"
+			},
+			"tests": {
+				"Known defect reproduced: API currently returns HTTP 200": true,
+				"API incorrectly reports deletion success for missing course": true
+			},
+			"testPassFailCounts": {
+				"Known defect reproduced: API currently returns HTTP 200": {
+					"pass": 1,
+					"fail": 0
+				},
+				"API incorrectly reports deletion success for missing course": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				7
+			],
+			"allTests": [
+				{
+					"Known defect reproduced: API currently returns HTTP 200": true,
+					"API incorrectly reports deletion success for missing course": true
+				}
+			]
+		}
+	],
+	"count": 1,
+	"totalTime": 219,
+	"collection": {
+		"requests": [
+			{
+				"id": "8315fde0-4327-4882-aea5-9da56e2e50b0",
+				"method": "GET"
+			},
+			{
+				"id": "eb580443-132f-440f-b114-86a8170bf447",
+				"method": "POST"
+			},
+			{
+				"id": "4682580d-3158-42c7-b843-195ebac3f229",
+				"method": "GET"
+			},
+			{
+				"id": "9616a3fc-8e0a-4933-8c3e-d6b49aabd388",
+				"method": "PUT"
+			},
+			{
+				"id": "826806b8-0fa4-46cb-82f4-4bb5e1038bd8",
+				"method": "POST"
+			},
+			{
+				"id": "8cbe2abc-be2b-4811-abb6-992d2df44733",
+				"method": "GET"
+			},
+			{
+				"id": "44377f36-f413-4340-8379-9b2bbcbdeca2",
+				"method": "GET"
+			},
+			{
+				"id": "9bbb4ea8-07de-4542-a3d4-b3551bf1f6e2",
+				"method": "POST"
+			},
+			{
+				"id": "feb0acce-76b9-4333-9688-afb3a65f2085",
+				"method": "POST"
+			},
+			{
+				"id": "1ae8261f-460c-4397-a8d8-93302aa84b42",
+				"method": "POST"
+			},
+			{
+				"id": "89ac67fc-49bd-42a7-9c70-5767eae1718b",
+				"method": "POST"
+			},
+			{
+				"id": "742e1a70-26f3-446a-96da-915b5d1d7218",
+				"method": "GET"
+			},
+			{
+				"id": "5a3ba3de-0790-4e0e-829c-5d59db4e95a6",
+				"method": "DELETE"
+			},
+			{
+				"id": "37a88dc4-1d88-471e-acb8-146e0de95bb9",
+				"method": "DELETE"
+			},
+			{
+				"id": "3a354d20-8328-418d-83fc-f230c6321d31",
+				"method": "DELETE"
+			},
+			{
+				"id": "06b96ae5-b163-4e31-93d0-b5710c4174db",
+				"method": "DELETE"
+			}
+		]
+	}
+}

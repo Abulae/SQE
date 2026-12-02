@@ -1,0 +1,131 @@
+test_01_home_page_is_served (test_api.StudentManagementAPITests.test_01_home_page_is_served) ... ok
+test_02_student_list_contains_seed_data_and_is_sorted (test_api.StudentManagementAPITests.test_02_student_list_contains_seed_data_and_is_sorted) ... ok
+test_03_get_students_search_program_and_status_filters (test_api.StudentManagementAPITests.test_03_get_students_search_program_and_status_filters) ... ok
+test_04_missing_student_returns_404 (test_api.StudentManagementAPITests.test_04_missing_student_returns_404) ... ok
+test_05_valid_student_creation_returns_201_and_persists_record (test_api.StudentManagementAPITests.test_05_valid_student_creation_returns_201_and_persists_record) ... ok
+test_06_equivalence_partitioning_missing_required_field_is_rejected (test_api.StudentManagementAPITests.test_06_equivalence_partitioning_missing_required_field_is_rejected) ... ok
+test_07_duplicate_student_email_returns_409 (test_api.StudentManagementAPITests.test_07_duplicate_student_email_returns_409) ... ok
+test_08_equivalence_partitioning_malformed_email_is_rejected (test_api.StudentManagementAPITests.test_08_equivalence_partitioning_malformed_email_is_rejected) ... FAIL
+test_09_bva_gpa_lower_and_upper_boundaries (test_api.StudentManagementAPITests.test_09_bva_gpa_lower_and_upper_boundaries) ... ok
+test_10_bva_gpa_values_outside_range_are_rejected (test_api.StudentManagementAPITests.test_10_bva_gpa_values_outside_range_are_rejected) ... 
+  test_10_bva_gpa_values_outside_range_are_rejected (test_api.StudentManagementAPITests.test_10_bva_gpa_values_outside_range_are_rejected) (gpa='-0.01') ... FAIL
+  test_10_bva_gpa_values_outside_range_are_rejected (test_api.StudentManagementAPITests.test_10_bva_gpa_values_outside_range_are_rejected) (gpa='4.01') ... FAIL
+test_11_bva_year_values_at_valid_edges_are_accepted (test_api.StudentManagementAPITests.test_11_bva_year_values_at_valid_edges_are_accepted) ... ok
+test_12_bva_year_values_outside_valid_range_are_rejected (test_api.StudentManagementAPITests.test_12_bva_year_values_outside_valid_range_are_rejected) ... 
+  test_12_bva_year_values_outside_valid_range_are_rejected (test_api.StudentManagementAPITests.test_12_bva_year_values_outside_valid_range_are_rejected) (year='0') ... FAIL
+  test_12_bva_year_values_outside_valid_range_are_rejected (test_api.StudentManagementAPITests.test_12_bva_year_values_outside_valid_range_are_rejected) (year='5') ... FAIL
+test_13_update_student_changes_fields (test_api.StudentManagementAPITests.test_13_update_student_changes_fields) ... ok
+test_14_decision_table_duplicate_course_code_is_rejected (test_api.StudentManagementAPITests.test_14_decision_table_duplicate_course_code_is_rejected) ... ok
+test_15_enrollment_state_transition_add_duplicate_remove (test_api.StudentManagementAPITests.test_15_enrollment_state_transition_add_duplicate_remove) ... ok
+test_16_scenario_student_lifecycle_create_search_update_delete (test_api.StudentManagementAPITests.test_16_scenario_student_lifecycle_create_search_update_delete) ... ok
+test_17_error_guessing_sql_like_search_does_not_break_query (test_api.StudentManagementAPITests.test_17_error_guessing_sql_like_search_does_not_break_query) ... ok
+test_18_dashboard_stats_contains_expected_fields (test_api.StudentManagementAPITests.test_18_dashboard_stats_contains_expected_fields) ... ok
+test_19_error_guessing_nonexistent_foreign_keys_are_rejected (test_api.StudentManagementAPITests.test_19_error_guessing_nonexistent_foreign_keys_are_rejected) ... FAIL
+test_20_error_guessing_delete_unknown_course_returns_404 (test_api.StudentManagementAPITests.test_20_error_guessing_delete_unknown_course_returns_404) ... FAIL
+test_courses_endpoint_returns_seeded_courses (test_api.StudentManagementAPITests.test_courses_endpoint_returns_seeded_courses) ... ok
+test_delete_existing_course_removes_associated_enrollments (test_api.StudentManagementAPITests.test_delete_existing_course_removes_associated_enrollments) ... ok
+test_delete_nonexistent_enrollment_returns_404 (test_api.StudentManagementAPITests.test_delete_nonexistent_enrollment_returns_404) ... FAIL
+test_delete_nonexistent_student_returns_404 (test_api.StudentManagementAPITests.test_delete_nonexistent_student_returns_404) ... ok
+test_update_nonexistent_student_returns_404 (test_api.StudentManagementAPITests.test_update_nonexistent_student_returns_404) ... ok
+
+======================================================================
+FAIL: test_08_equivalence_partitioning_malformed_email_is_rejected (test_api.StudentManagementAPITests.test_08_equivalence_partitioning_malformed_email_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/festo_dev/Downloads/student-management-main/tests/test_api.py", line 140, in test_08_equivalence_partitioning_malformed_email_is_rejected
+    self.assertIn(response.status_code, (400, 422))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 201 not found in (400, 422)
+
+======================================================================
+FAIL: test_10_bva_gpa_values_outside_range_are_rejected (test_api.StudentManagementAPITests.test_10_bva_gpa_values_outside_range_are_rejected) (gpa='-0.01')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/festo_dev/Downloads/student-management-main/tests/test_api.py", line 157, in test_10_bva_gpa_values_outside_range_are_rejected
+    self.assertIn(response.status_code, (400, 422))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 201 not found in (400, 422)
+
+======================================================================
+FAIL: test_10_bva_gpa_values_outside_range_are_rejected (test_api.StudentManagementAPITests.test_10_bva_gpa_values_outside_range_are_rejected) (gpa='4.01')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/festo_dev/Downloads/student-management-main/tests/test_api.py", line 157, in test_10_bva_gpa_values_outside_range_are_rejected
+    self.assertIn(response.status_code, (400, 422))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 201 not found in (400, 422)
+
+======================================================================
+FAIL: test_12_bva_year_values_outside_valid_range_are_rejected (test_api.StudentManagementAPITests.test_12_bva_year_values_outside_valid_range_are_rejected) (year='0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/festo_dev/Downloads/student-management-main/tests/test_api.py", line 174, in test_12_bva_year_values_outside_valid_range_are_rejected
+    self.assertIn(response.status_code, (400, 422))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 201 not found in (400, 422)
+
+======================================================================
+FAIL: test_12_bva_year_values_outside_valid_range_are_rejected (test_api.StudentManagementAPITests.test_12_bva_year_values_outside_valid_range_are_rejected) (year='5')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/festo_dev/Downloads/student-management-main/tests/test_api.py", line 174, in test_12_bva_year_values_outside_valid_range_are_rejected
+    self.assertIn(response.status_code, (400, 422))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 201 not found in (400, 422)
+
+======================================================================
+FAIL: test_19_error_guessing_nonexistent_foreign_keys_are_rejected (test_api.StudentManagementAPITests.test_19_error_guessing_nonexistent_foreign_keys_are_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/festo_dev/Downloads/student-management-main/tests/test_api.py", line 256, in test_19_error_guessing_nonexistent_foreign_keys_are_rejected
+    self.assertIn(response.status_code, (400, 404))
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 201 not found in (400, 404)
+
+======================================================================
+FAIL: test_20_error_guessing_delete_unknown_course_returns_404 (test_api.StudentManagementAPITests.test_20_error_guessing_delete_unknown_course_returns_404)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/festo_dev/Downloads/student-management-main/tests/test_api.py", line 260, in test_20_error_guessing_delete_unknown_course_returns_404
+    self.assertEqual(response.status_code, 404)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 200 != 404
+
+======================================================================
+FAIL: test_delete_nonexistent_enrollment_returns_404 (test_api.StudentManagementAPITests.test_delete_nonexistent_enrollment_returns_404)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/festo_dev/Downloads/student-management-main/tests/test_api.py", line 284, in test_delete_nonexistent_enrollment_returns_404
+    self.assertEqual(response.status_code, 404)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 200 != 404
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.223s
+
+FAILED (failures=8)
+  Database initialised.
+  Database initialised.
+  Database initialised.
+  Database initialised.
+  Database initialised.
+  Database initialised.
+  Database initialised.
+  Database initialised.
+  Database initialised.
+  Database initialised.
+  Database initialised.
+  Database initialised.
+  Database initialised.
+  Database initialised.
+  Database initialised.
+  Database initialised.
+  Database initialised.
+  Database initialised.
+  Database initialised.
+  Database initialised.
+  Database initialised.
+  Database initialised.
+  Database initialised.
+  Database initialised.
+  Database initialised.
